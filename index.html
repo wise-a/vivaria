@@ -212,7 +212,10 @@
         const TILES = { 
             AIR: 0, DIRT: 1, GRASS: 2, STONE: 3, SAND: 4, WATER: 5, MUD: 6,
             WOOD: 7, LEAVES: 8, COAL_ORE: 9, GOLD_ORE: 10, SNOW: 11, PLANKS: 12, DIAMOND_ORE: 13,
-            ICE: 14, TORCH: 15, STICK: 16, CAMPFIRE: 17
+            ICE: 14, TORCH: 15, STICK: 16, CAMPFIRE: 17,
+            ROSE: 20, LAVENDER: 21, SUNFLOWER: 22, BLUEBELL: 23, TULIP: 24,
+            CACTUS: 25, TALL_CACTUS: 26, SHRUB: 27, DEAD_BUSH: 28, TUMBLEWEED: 29,
+            FROST_FLOWER: 30, WINTER_BUSH: 31, SNOW_BERRY: 32, ICICLE_PLANT: 33, GLACIER_LILY: 34
         };
 
         const TILE_NAMES = {
@@ -249,7 +252,6 @@
         let mouseTile = { c: -1, r: -1 };
         let inventory = {}; 
         Object.values(TILES).forEach(v => { if(v !== 0) inventory[v] = 0; });
-        for(let i=20; i<=34; i++) inventory[i] = 0; 
         
         let selectedBlock = TILES.DIRT;
         let mode = 'MINE'; 
@@ -872,7 +874,12 @@
 
         function openModal() { document.getElementById('modal-overlay').style.display = 'flex'; }
         function closeModal() { document.getElementById('modal-overlay').style.display = 'none'; }
-        function confirmNewWorld(w, h) { initWorld(w, h); inventory = {}; Object.values(TILES).forEach(v => { if(v!==0) inventory[v]=0; }); for(let i=20; i<=34; i++) inventory[i] = 0; closeModal(); }
+        function confirmNewWorld(w, h) {
+            inventory = {};
+            Object.values(TILES).forEach(v => { if(v!==0) inventory[v]=0; });
+            initWorld(w, h);
+            closeModal();
+        }
         
         function saveGame() { 
             localStorage.setItem('vivaria_v18', JSON.stringify({ world, player, inventory, COLS, ROWS, worldTime, torchList })); 
