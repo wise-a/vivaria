@@ -1,4 +1,4 @@
-# **Envivetum** *(formerly Vivaria)*
+# **Envivetum V8.0** *(formerly Vivaria)*
 
 **Envivetum** is a lightweight, single-file browser 2D sandbox survival game inspired by *Terraria* and *Minecraft*. Built entirely in HTML5 Canvas and Vanilla JavaScript (with procedural Web Audio SFX and zero external image/audio assets), it features seeded procedural worlds with caves, dynamic lighting, fluid and thermal automata, tool progression, crafting stations, wildlife, mobs, and survival mechanics.
 
